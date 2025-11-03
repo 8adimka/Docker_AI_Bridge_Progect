@@ -1,0 +1,15 @@
+services:
+  gpt-bridge:
+    build: .
+    container_name: gpt-bridge
+    ports:
+      - "8010:8010"
+    volumes:
+      - ./.env:/app/.env
+      - ./session:/app/session # Volume для сохранения сессий
+      - ./debug:/app/debug # Для отладки (скриншоты, логи)
+    environment:
+      - PYTHONUNBUFFERED=1
+      - DISPLAY=:99
+    working_dir: /app
+    restart: unless-stopped
